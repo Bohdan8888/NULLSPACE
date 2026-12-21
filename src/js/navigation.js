@@ -1,3 +1,6 @@
+import { renderProfile } from "./profile";
+import { getUser } from "./storage";
+
 const registration = document.querySelector(".registration");
 const dashboard = document.querySelector(".dashboard");
 const userName = document.querySelector(".user-name");
@@ -35,11 +38,18 @@ backBtns.forEach((btn)=>{
 
  const showPage = (pageId) => {
   const findId = document.getElementById(pageId)
+  
   if (findId) {
     dashboard.classList.add("hidden");
     findId.classList.remove("hidden")
   }
-
+  if (pageId === "profile") {
+    const currentUser = getUser()
+    if (currentUser) {
+      renderProfile(currentUser)
+    }
+  }
+ 
  };
 const handleBackClick = () => {
   accountPages.forEach((page)=>{
