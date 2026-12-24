@@ -1,3 +1,4 @@
+import { renderPlan } from "./membership";
 import { renderProfile } from "./profile";
 import { getUser } from "./storage";
 
@@ -26,7 +27,7 @@ const handleMenuClick = (event) => {
 const eventClick = event.target.closest("button")
 if (!eventClick) return
 const dataPage = eventClick.dataset.page
-console.log(dataPage);
+
 showPage(dataPage)
 }; 
  export const initNavigation = () => {
@@ -47,9 +48,16 @@ backBtns.forEach((btn)=>{
     const currentUser = getUser()
     if (currentUser) {
       renderProfile(currentUser)
+     
     }
   }
- 
+ if (pageId === "membership") {
+  const user = getUser();
+
+  if (user) {
+    renderPlan(user);
+  }
+}
  };
 const handleBackClick = () => {
   accountPages.forEach((page)=>{
