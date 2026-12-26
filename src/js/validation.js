@@ -34,7 +34,7 @@ const profileCityId = document.querySelector("#profile-city");
 
 // Error messages
 
-const messages = {
+export const messages = {
   username: "Username must be at least 3 characters long!",
   email: "Please enter a valid email address!",
   password: "Password must be at least 8 characters long!",
@@ -94,7 +94,7 @@ const validateCity = (city) => {
 
 // Render field error
 
-const renderFieldError = (input, errorElement, message) => {
+export const renderFieldError = (input, errorElement, message) => {
   errorElement.textContent = message;
   input.classList.toggle("invalid", Boolean(message));
 };

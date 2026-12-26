@@ -11,19 +11,13 @@
   box-sizing: border-box;
 }
 
+/* IBM Retro */
 :root {
-  --background: #100a04;
-  --surface: #1c1005;
-  --primary: #ff9d18;
-  --border: #51300e;
-  --muted: color-mix(in srgb, var(--primary) 72%, var(--background));
-  --gutter: clamp(18px, 3vw, 32px);
-  --bar-height: 72px;
-  color-scheme: dark;
+  color-scheme: light;
   font: 16px/1.4 Consolas, "Liberation Mono", "Courier New", monospace;
-  color: var(--primary);
-  background: #000;
-  accent-color: var(--primary);
+  color: #193e79;
+  background-color: #d4d5d7;
+  accent-color: #244b91;
 }
 
 body {
@@ -40,19 +34,14 @@ body {
   position: relative;
   width: min(100%, 980px);
   min-width: 0;
-  background: var(--background);
-  border: 1px solid var(--border);
+  background-color: #e9e9e7;
+  border: 1px solid #a3adbc;
+  box-shadow:
+    inset 1px 1px #fff,
+    inset -1px -1px #a3adbc,
+    4px 4px #a3adbc;
   border-radius: 8px;
   overflow: hidden;
-}
-
-/* Fine scan lines across the terminal, including the highlighted rows. */
-.container::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(transparent 0 3px, #0002 3px 4px);
 }
 
 h1,
@@ -89,8 +78,18 @@ h3 {
 }
 
 .brand {
-  font-size: 23px;
+  z-index: 1;
+  font-size: 26px;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: #244b91;
+  text-shadow: 0 2px #fff;
+  paint-order: stroke fill;
+  transition:
+    color 250ms linear,
+    text-shadow 250ms linear,
+    border-color 250ms linear;
 }
 
 .page-heading .dashboard-caption,
@@ -123,18 +122,18 @@ select {
 button {
   padding: 0;
   border: 0;
-  background: transparent;
+  background-color: transparent;
   cursor: pointer;
 }
 
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid #244b91;
   outline-offset: 3px;
 }
 
 ::selection {
-  color: var(--background);
-  background: var(--primary);
+  color: #fff;
+  background-color: #244b91;
 }
 
 .payment-option input,
@@ -150,8 +149,8 @@ button {
   .payment-option input,
   .agreement-label input {
     appearance: none;
-    border: 1px solid var(--primary);
-    background: var(--background);
+    border: 1px solid #244b91;
+    background-color: #fff;
   }
 
   .payment-option input {
@@ -160,8 +159,8 @@ button {
 
   .payment-option input:checked,
   .agreement-label input:checked {
-    background: var(--primary);
-    box-shadow: inset 0 0 0 3px var(--background);
+    background-color: #244b91;
+    box-shadow: inset 0 0 0 3px #fff;
   }
 }
 
@@ -183,33 +182,33 @@ button {
 }
 
 .field input,
-.language-select,
-.payment-option {
-  background: var(--surface);
-  border: 1px solid var(--border);
+.language-select {
+  background-color: #fff;
+  border: 1px solid #a3adbc;
+  box-shadow: inset 2px 2px #d4d5d7;
 }
 
 .field input {
   width: 100%;
   height: 44px;
   padding: 0 14px;
-  caret-color: var(--primary);
+  caret-color: #244b91;
 }
 
 .field input::placeholder {
-  color: var(--muted);
+  color: #59677d;
   opacity: 1;
 }
 
 .field input:autofill {
-  -webkit-text-fill-color: var(--primary);
-  box-shadow: inset 0 0 0 100px var(--surface);
+  -webkit-text-fill-color: #193e79;
+  box-shadow: inset 0 0 0 100px #fff;
 }
 
-.field input:hover,
-.payment-option:hover,
-.language-select:hover {
-  border-color: var(--muted);
+.field input:where(:enabled):hover,
+.payment-option:where(:has(input:enabled)):hover,
+.language-select:where(:enabled):hover {
+  border-color: #59677d;
 }
 
 .payment {
@@ -230,13 +229,17 @@ button {
   gap: 8px;
   min-height: 44px;
   padding: 8px;
+  background-color: #e9e9e7;
+  border: 1px solid #a3adbc;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #a3adbc;
   font-size: 14px;
   cursor: pointer;
 }
 
 .payment-option:has(input:checked) {
-  border-color: var(--primary);
-  background: var(--border);
+  border-color: #244b91;
+  background-color: #e5e9f2;
+  box-shadow: inset 2px 2px #193e79;
 }
 
 /* Validation and feedback */
@@ -249,26 +252,32 @@ button {
 
 .error-message:not(:empty) {
   margin-top: 5px;
+  color: #fff;
+  background-color: #193e79;
+  box-shadow: -4px 0 #193e79, 4px 0 #193e79;
 }
 
 .success-message:not(:empty) {
   margin-top: 16px;
+  color: #193e79;
+  background-color: #e5e9f2;
+  box-shadow: -4px 0 #e5e9f2, 4px 0 #e5e9f2;
+}
+
+.field input.valid {
+  border-color: #59677d;
+}
+
+.field input:focus {
+  border-color: #244b91;
+  outline: 1px solid #244b91;
+  outline-offset: 0;
 }
 
 .field input.invalid,
 .payment-options.invalid .payment-option {
-  border-color: var(--primary);
+  border-color: #193e79;
   border-bottom-width: 3px;
-}
-
-.field input.valid {
-  border-color: var(--muted);
-}
-
-.field input:focus {
-  border-color: var(--primary);
-  outline: 1px solid var(--primary);
-  outline-offset: 0;
 }
 
 /* Actions */
@@ -277,8 +286,21 @@ button {
 .plan-btn,
 .delete-account-btn {
   padding: 11px 18px;
-  border: 1px solid var(--primary);
+  border: 1px solid #244b91;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #a3adbc;
+  color: #244b91;
   text-transform: uppercase;
+}
+
+.submit-btn,
+.featured .plan-btn,
+.plan-btn:where(:enabled):hover,
+.delete-account-btn:where(:enabled):hover {
+  background-color: #244b91;
+  color: #fff;
+  box-shadow:
+    inset 2px 2px rgb(255 255 255 / 32%),
+    inset -2px -2px #193e79;
 }
 
 .submit-btn {
@@ -287,8 +309,6 @@ button {
   align-items: center;
   gap: 8px;
   width: 100%;
-  background: var(--primary);
-  color: var(--background);
   font-weight: 700;
 }
 
@@ -297,13 +317,30 @@ button {
   line-height: 1;
 }
 
-.submit-btn:hover {
-  background: var(--surface);
-  color: var(--primary);
+.submit-btn:enabled:hover,
+.featured .plan-btn:enabled:hover,
+.submit-btn:enabled:active {
+  background-color: #193e79;
 }
 
-.submit-btn:active {
-  background: var(--border);
+button:enabled:active,
+.payment-option:has(input:enabled):active {
+  box-shadow: inset 2px 2px #193e79;
+}
+
+button:disabled,
+.field input:disabled,
+.language-select:disabled,
+.payment-option:has(input:disabled),
+.agreement-label:has(input:disabled),
+.switch input:disabled + .slider {
+  opacity: 0.6;
+  filter: grayscale(1);
+  cursor: default;
+}
+
+input:disabled {
+  cursor: default;
 }
 
 /* Account pages */
@@ -311,14 +348,14 @@ button {
 .account-page {
   display: grid;
   grid-template-columns: auto 1fr;
-  padding-bottom: var(--gutter);
+  padding-bottom: clamp(18px, 3vw, 32px);
 }
 
 .account-page > *,
 .page-heading > * {
   grid-column: 1 / -1;
   min-width: 0;
-  margin-inline: var(--gutter);
+  margin-inline: clamp(18px, 3vw, 32px);
 }
 
 .page-heading {
@@ -327,10 +364,10 @@ button {
 
 .account-page .back-btn,
 .page-heading .dashboard-caption {
-  min-height: var(--bar-height);
+  min-height: 72px;
   margin: 0;
-  padding-inline: var(--gutter);
-  border-bottom: 2px solid var(--border);
+  padding-inline: clamp(18px, 3vw, 32px);
+  border-bottom: 2px solid #a3adbc;
 }
 
 .account-page .back-btn {
@@ -338,13 +375,17 @@ button {
   text-align: left;
 }
 
-.back-btn:hover {
-  color: var(--background);
-  background: var(--primary);
+.back-btn:enabled:hover {
+  color: #fff;
+  background-color: #244b91;
 }
 
 .back-btn:focus-visible {
   outline-offset: -4px;
+}
+
+.back-btn:hover:focus-visible {
+  outline-color: #fff;
 }
 
 .page-heading .dashboard-caption {
@@ -360,7 +401,7 @@ button {
 .subtitle {
   margin-top: 6px;
   margin-bottom: 24px;
-  color: var(--muted);
+  color: #59677d;
   text-transform: uppercase;
   font-size: 15px;
 }
@@ -376,8 +417,9 @@ button {
 .danger-zone {
   align-items: center;
   padding: 18px 20px;
-  background: var(--surface);
-  border: 2px solid var(--border);
+  background-color: #e9e9e7;
+  border: 2px solid #a3adbc;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #a3adbc;
 }
 
 .current-plan {
@@ -407,9 +449,199 @@ button {
   padding-bottom: 3px;
 }
 
+/* Interactive controls and theme changes */
+button,
+.field input,
+.language-select,
+.payment-option,
+.payment-option input,
+.agreement-label,
+.agreement-label input,
+.slider {
+  transition:
+    color 250ms linear,
+    background-color 250ms linear,
+    border-color 250ms linear,
+    box-shadow 250ms linear,
+    opacity 250ms linear,
+    filter 250ms linear;
+}
+
+:root,
+.container,
+.intro,
+.current-plan,
+.profile-preview,
+.profile-avatar,
+.plan-card,
+.popular-badge,
+.history-header,
+.danger-zone,
+.dashboard .dashboard-caption,
+.error-message,
+.success-message {
+  transition:
+    color 250ms linear,
+    background-color 250ms linear,
+    border-color 250ms linear,
+    box-shadow 250ms linear;
+}
+
+/* Amber CRT */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #ff9d18;
+  background-color: #000;
+  accent-color: #ff9d18;
+
+  .container {
+    background-color: #100a04;
+    border-color: #51300e;
+    box-shadow: none;
+  }
+
+  .container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(transparent 0 3px, #0002 3px 4px);
+  }
+
+  .brand {
+    color: #ff9d18;
+    -webkit-text-stroke: 0.11em #2f1d07;
+    text-shadow: none;
+  }
+
+  :focus-visible,
+  .back-btn:hover:focus-visible {
+    outline-color: #ff9d18;
+  }
+
+  &::selection,
+  ::selection {
+    color: #100a04;
+    background-color: #ff9d18;
+  }
+
+  @media (forced-colors: none) {
+    .payment-option input,
+    .agreement-label input {
+      border-color: #ff9d18;
+      background-color: #100a04;
+    }
+
+    .payment-option input:checked,
+    .agreement-label input:checked {
+      background-color: #ff9d18;
+      box-shadow: inset 0 0 0 3px #100a04;
+    }
+  }
+
+  .field input,
+  .language-select,
+  .payment-option,
+  .current-plan,
+  .profile-preview,
+  .danger-zone {
+    background-color: #1c1005;
+    border-color: #51300e;
+    box-shadow: none;
+  }
+
+  .field input {
+    caret-color: #ff9d18;
+  }
+
+  .field input::placeholder,
+  .page-heading p,
+  .subtitle {
+    color: #bc7412;
+  }
+
+  .field input:autofill {
+    -webkit-text-fill-color: #ff9d18;
+    box-shadow: inset 0 0 0 100px #1c1005;
+  }
+
+  .field input:where(:enabled):hover,
+  .payment-option:where(:has(input:enabled)):hover,
+  .language-select:where(:enabled):hover,
+  .field input.valid {
+    border-color: #bc7412;
+  }
+
+  .payment-option:has(input:checked) {
+    background-color: #51300e;
+    border-color: #ff9d18;
+  }
+
+  .field input:focus,
+  .field input.invalid,
+  .payment-options.invalid .payment-option {
+    border-color: #ff9d18;
+    outline-color: #ff9d18;
+  }
+
+  .error-message:not(:empty),
+  .success-message:not(:empty) {
+    color: #ff9d18;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .submit-btn,
+  .plan-btn,
+  .delete-account-btn {
+    color: #ff9d18;
+    border-color: #ff9d18;
+    box-shadow: none;
+  }
+
+  .submit-btn,
+  .featured .plan-btn,
+  .plan-btn:enabled:hover,
+  .delete-account-btn:enabled:hover,
+  .back-btn:enabled:hover {
+    background-color: #ff9d18;
+    color: #100a04;
+  }
+
+  .submit-btn:enabled:hover,
+  .featured .plan-btn:enabled:hover {
+    background-color: #1c1005;
+    color: #ff9d18;
+  }
+
+  .submit-btn:enabled:active {
+    background-color: #51300e;
+  }
+
+  button:enabled:active,
+  .payment-option:has(input:enabled):active {
+    box-shadow: none;
+  }
+
+  button:disabled,
+  .field input:disabled,
+  .language-select:disabled,
+  .payment-option:has(input:disabled),
+  .agreement-label:has(input:disabled),
+  .switch input:disabled + .slider {
+    filter: none;
+  }
+
+  .account-page .back-btn,
+  .page-heading .dashboard-caption {
+    border-color: #51300e;
+  }
+}
+
 @media (max-width: 760px) {
-  :root {
-    --bar-height: 58px;
+  .account-page .back-btn,
+  .page-heading .dashboard-caption {
+    min-height: 58px;
   }
 
   .current-plan,

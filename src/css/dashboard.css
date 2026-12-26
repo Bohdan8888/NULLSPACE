@@ -1,7 +1,7 @@
 .dashboard {
   display: grid;
   grid-template-columns: minmax(218px, 26%) minmax(0, 1fr);
-  grid-template-rows: var(--bar-height) auto 1fr 64px;
+  grid-template-rows: 72px auto 1fr 64px;
   grid-template-areas:
     "brand   status"
     "caption greeting"
@@ -20,15 +20,15 @@
 .dashboard .dashboard-caption,
 .menu,
 .logout-btn {
-  border-right: 2px solid var(--border);
+  border-right: 2px solid #a3adbc;
 }
 
 .dashboard .brand,
 .dashboard-content p {
   display: flex;
   align-items: center;
-  padding-inline: var(--gutter);
-  border-bottom: 2px solid var(--border);
+  padding-inline: clamp(18px, 3vw, 32px);
+  border-bottom: 2px solid #a3adbc;
 }
 
 .dashboard .brand {
@@ -50,7 +50,7 @@
   width: 100%;
   gap: 10px;
   min-height: 46px;
-  padding-inline: var(--gutter);
+  padding-inline: clamp(18px, 3vw, 32px);
   counter-increment: item;
 }
 
@@ -65,25 +65,26 @@
 
 .logout-btn {
   grid-area: logout;
-  padding-inline: var(--gutter);
+  padding-inline: clamp(18px, 3vw, 32px);
   text-align: left;
   text-transform: uppercase;
 }
 
 .dashboard .dashboard-caption,
-.menu button:hover,
+.menu button:enabled:hover,
 .menu button:focus-visible,
-.logout-btn:hover,
+.logout-btn:enabled:hover,
 .logout-btn:focus-visible {
-  background: var(--primary);
-  color: var(--background);
+  background-color: #244b91;
+  color: #fff;
+  outline-color: #fff;
   outline-offset: -4px;
 }
 
 .dashboard-content h1 {
   grid-area: greeting;
   align-self: center;
-  padding: var(--gutter);
+  padding: clamp(18px, 3vw, 32px);
   font-size: clamp(30px, 4vw, 44px);
   overflow-wrap: anywhere;
 }
@@ -95,10 +96,36 @@
   text-transform: uppercase;
 }
 
+:root[data-theme="dark"] {
+  .dashboard .brand,
+  .dashboard .dashboard-caption,
+  .menu,
+  .logout-btn,
+  .dashboard-content p {
+    border-color: #51300e;
+  }
+
+  .dashboard .dashboard-caption,
+  .menu button:enabled:hover,
+  .menu button:focus-visible,
+  .logout-btn:enabled:hover,
+  .logout-btn:focus-visible {
+    background-color: #ff9d18;
+    color: #100a04;
+    outline-color: #ff9d18;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard {
+    grid-template-rows: 58px auto 1fr 64px;
+  }
+}
+
 @media (max-width: 700px) {
   .dashboard {
     grid-template-columns: 1fr auto;
-    grid-template-rows: var(--bar-height) auto;
+    grid-template-rows: 58px auto;
     grid-template-areas:
       "brand    logout"
       "greeting greeting"
@@ -121,7 +148,7 @@
   }
 
   .logout-btn {
-    border-bottom: 2px solid var(--border);
+    border-bottom: 2px solid #a3adbc;
     padding-left: 0;
   }
 
@@ -131,7 +158,11 @@
 
   .dashboard-content p {
     padding-bottom: 24px;
-    color: var(--muted);
+    color: #59677d;
+  }
+
+  :root[data-theme="dark"] .dashboard-content p {
+    color: #bc7412;
   }
 
   .menu {

@@ -9,15 +9,15 @@
   flex-shrink: 0;
   width: 56px;
   height: 56px;
-  background: var(--primary);
-  color: var(--background);
+  background-color: #244b91;
+  color: #fff;
   font-size: 30px;
   text-transform: uppercase;
 }
 
 .profile-preview p {
   margin-top: 4px;
-  color: var(--muted);
+  color: #59677d;
 }
 
 .profile-form {
@@ -29,6 +29,17 @@
 .profile-form .submit-btn,
 .profile-form .success-message {
   grid-column: 1 / -1;
+}
+
+:root[data-theme="dark"] {
+  .profile-avatar {
+    background-color: #ff9d18;
+    color: #100a04;
+  }
+
+  .profile-preview p {
+    color: #bc7412;
+  }
 }
 
 @media (max-width: 620px) {

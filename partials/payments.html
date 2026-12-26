@@ -13,10 +13,10 @@
       <h3 class="current-payment"></h3>
     </div>
 
-    <span class="status-badge">Selected</span>
+    <span class="status-badge" id="paymant">Noselected</span>
   </div>
 
-  <form class="payment-form">
+  <form class="payment-form" novalidate>
     <fieldset class="payment">
       <legend>Change payment method</legend>
 
@@ -42,7 +42,7 @@
       Update payment method <span>↗</span>
     </button>
 
-    <p class="success-message" role="status"></p>
+    <p class="success-message-payment" role="status"></p>
   </form>
 
   <div class="payment-history">
