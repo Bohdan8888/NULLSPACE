@@ -3,6 +3,7 @@ import { renderProfile } from "./profile";
 import { getUser } from "./storage";
 import { renderSettings } from "./settings"
 import {paymentText} from "./payments.js"
+import { renderPaymentHistory } from "./payments.js"
 const registration = document.querySelector(".registration");
 const dashboard = document.querySelector(".dashboard");
 const userName = document.querySelector(".user-name");
@@ -71,6 +72,7 @@ if(pageId === "payments"){
   const user = getUser()
 if (user) {
    paymentText(user)
+   renderPaymentHistory(user)
 }
 }
  };

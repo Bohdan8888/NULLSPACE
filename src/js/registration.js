@@ -1,7 +1,11 @@
-import{ showDashBoard, showRegistration, removeSessionStorage } from "./navigation.js"
+import {
+  showDashBoard,
+  showRegistration,
+  removeSessionStorage,
+} from "./navigation.js";
 import { saveUser, removeUser } from "./storage.js";
 import { validUsersError } from "./validation.js";
-import { applyTheme } from "./settings.js"
+import { applyTheme } from "./settings.js";
 const form = document.querySelector(".registration-form");
 const logoutBtn = document.querySelector(".logout-btn");
 
@@ -36,8 +40,9 @@ const logOut = () => {
   applyTheme(false);
 };
 
-
 export const initRegistration = () => {
-form.addEventListener("submit", formSubmit);
-logoutBtn.addEventListener("click", logOut);
-}
+  form.addEventListener("submit", formSubmit);
+  logoutBtn.addEventListener("click", logOut);
+};
+
+

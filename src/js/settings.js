@@ -1,4 +1,4 @@
-import { getUser, saveUser } from "./storage";
+import { getUser, saveUser, removeUser } from "./storage";
 const form = document.querySelector(".settings-form");
 const darkModeInput = document.querySelector('input[name="darkMode"]');
 const languageSelect = document.querySelector(".language-select");
@@ -6,6 +6,8 @@ const notification = document.querySelector('input[name="notifications"]');
 const newsletter = document.querySelector('input[name="newsletter"]');
 const rootElement = document.documentElement
 const successMessageSettings = document.querySelector(".success-message-settings")
+const deleteAccountBtn = document.querySelector(".delete-account-btn")
+
 export const newObjSetings = (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
@@ -68,3 +70,14 @@ const SuccessMessageSettings = () => {
     successMessageSettings.textContent = "";
   }, time);
 };
+
+
+const deleteAcc = () =>{
+  const isConfirmed = confirm("Are you sure you want to delete your account?");
+if (isConfirmed) {
+     removeUser()
+}else{
+  return
+}
+}; 
+deleteAccountBtn.addEventListener("click", deleteAcc)
